@@ -55,3 +55,27 @@ jobs:
             -w /repo \
             ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
             dir --redact --verbose /repo
+  sast:
+    name: Semgrep SAST
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Run Semgrep Community Edition
+        run: |
+          docker run --rm \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            -v "$GITHUB_WORKSPACE:/src:ro" \
+            -w /src \
+            semgrep/semgrep:1.188.0-nonroot \
+            semgrep scan \
+              --config p/default \
+              --metrics=off \
+              --error \
+              .
