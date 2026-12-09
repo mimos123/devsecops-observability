@@ -135,7 +135,7 @@ jobs:
 
       - name: Start test application
         run: |
-          docker compose up -d
+          docker compose up --build
 
           ready=0
           for i in {1..60}; do
