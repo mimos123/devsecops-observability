@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+*.log
+data/
+secrets/
+
+# Generated security scan reports
+security/reports/*.json
+security/reports/*.sarif
+security/reports/*.html

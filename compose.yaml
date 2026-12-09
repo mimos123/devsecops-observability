@@ -1,0 +1,41 @@
+services:
+  greenmail:
+    image: greenmail/standalone:2.1.16
+    container_name: lab-greenmail
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.smtp
+        -Dgreenmail.setup.test.imap
+        -Dgreenmail.hostname=0.0.0.0
+        -Dgreenmail.users=alice:alicepass@example.com,bob:bobpass@example.com
+        -Dgreenmail.users.login=email
+    networks:
+      - lab-net
+    restart: unless-stopped
+
+  roundcube:
+    image: roundcube/roundcubemail:latest-apache
+    container_name: lab-roundcube
+    depends_on:
+      - greenmail
+    ports:
+      - "127.0.0.1:8088:80"
+    environment:
+      ROUNDCUBEMAIL_DEFAULT_HOST: greenmail
+      ROUNDCUBEMAIL_DEFAULT_PORT: 3143
+      ROUNDCUBEMAIL_SMTP_SERVER: greenmail
+      ROUNDCUBEMAIL_SMTP_PORT: 3025
+      ROUNDCUBEMAIL_DB_TYPE: sqlite
+    volumes:
+      - roundcube-db:/var/roundcube/db
+    networks:
+      - lab-net
+    restart: unless-stopped
+
+networks:
+  lab-net:
+    driver: bridge
+    
+
+volumes:
+  roundcube-db:
