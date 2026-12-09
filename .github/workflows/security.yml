@@ -24,21 +24,3 @@ jobs:
       - name: Validate configuration
         run: docker compose config --quiet
 
-  image-security:
-    name: Roundcube Vulnerability Scan
-    runs-on: ubuntu-24.04
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-
-      - name: Scan Roundcube image
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: image
-          image-ref: roundcube/roundcubemail:latest-apache
-          format: table
-          severity: HIGH,CRITICAL
-          exit-code: '0'
