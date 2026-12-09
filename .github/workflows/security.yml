@@ -90,17 +90,19 @@ jobs:
           docker run --rm \
             --cap-drop=ALL \
             --security-opt=no-new-privileges \
-            -v "$RUNNER_TEMP:/reports" \
             ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             image \
               --scanners vuln \
               --severity HIGH,CRITICAL \
               --format json \
-              --output /reports/trivy-roundcube.json \
               --exit-code 0 \
               --no-progress \
-              roundcube/roundcubemail:latest-apache
+              roundcube/roundcubemail:latest-apache \
+              > "$RUNNER_TEMP/trivy-roundcube.json"
 
+          test -s "$RUNNER_TEMP/trivy-roundcube.json"
+          jq -e 'has("Results")' \
+            "$RUNNER_TEMP/trivy-roundcube.json" > /dev/null
       - name: Summarize findings
         run: |
           set -o pipefail
