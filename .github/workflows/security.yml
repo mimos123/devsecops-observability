@@ -15,6 +15,8 @@ jobs:
   configuration:
     name: Validate Docker Compose
     runs-on: ubuntu-24.04
+    env:
+      GRAFANA_ADMIN_PASSWORD: "ci-only-observability-password"
 
     steps:
       - name: Checkout repository
