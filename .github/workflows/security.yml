@@ -28,6 +28,9 @@ jobs:
       - name: Check container security policy
         run: python3 tests/check_compose_security.py
 
+      - name: Test Loki collector transport and redaction
+        run: python3 -m unittest discover -s tests -p 'test_log_collector.py' -v
+
 
   secret-scanning:
     name: Gitleaks Secret Scanning
