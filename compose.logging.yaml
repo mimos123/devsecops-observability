@@ -1,0 +1,32 @@
+services:
+  loki-init:
+    image: busybox:1.37
+    user: "0:0"
+    command:
+      - sh
+      - -c
+      - mkdir -p /data/chunks /data/rules /data/retention && chown -R 10001:10001 /data
+    volumes:
+      - loki-data:/data
+    network_mode: none
+    restart: "no"
+
+  loki:
+    image: grafana/loki:3.7.0
+    container_name: lab-loki
+    command:
+      - -config.file=/etc/loki/config.yaml
+    depends_on:
+      loki-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./monitoring/loki/config.yaml:/etc/loki/config.yaml:ro
+      - loki-data:/tmp/loki
+    ports:
+      - "127.0.0.1:3100:3100"
+    networks:
+      - lab-net
+    restart: unless-stopped
+
+volumes:
+  loki-data:
