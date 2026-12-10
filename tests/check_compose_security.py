@@ -1,10 +1,17 @@
-
+"""Security gates for the complete Docker Compose stack."""
 import json
 import subprocess
 import sys
 
+COMPOSE_FILES = [
+    "compose.yaml",
+    "compose.monitoring.yaml",
+    "compose.logging.yaml",
+]
+
 result = subprocess.run(
-    ["docker", "compose", "config", "--format", "json"],
+    ["docker", "compose", *[part for path in COMPOSE_FILES for part in ("-f", path)],
+     "config", "--format", "json"],
     capture_output=True,
     text=True,
     check=True,
@@ -37,4 +44,4 @@ if errors:
         print(" -", error)
     sys.exit(1)
 
-print("SECURITY GATE PASSED")
+print("SECURITY GATE PASSED: full Compose stack")
