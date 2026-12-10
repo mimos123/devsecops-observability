@@ -15,6 +15,8 @@ jobs:
   configuration:
     name: Validate Docker Compose
     runs-on: ubuntu-24.04
+    env:
+      GRAFANA_ADMIN_PASSWORD: "ci-only-observability-password"
 
     steps:
       - name: Checkout repository
@@ -23,11 +25,60 @@ jobs:
           persist-credentials: false
 
       - name: Validate configuration
-        run: docker compose config --quiet
+        run: |
+          docker compose -f compose.yaml -f compose.monitoring.yaml -f compose.logging.yaml config --quiet
 
       - name: Check container security policy
         run: python3 tests/check_compose_security.py
 
+
+
+  integration:
+    name: Full-stack integration and observability
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GRAFANA_ADMIN_PASSWORD: "ci-only-observability-password"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Start isolated full stack
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.monitoring.yaml \
+            -f compose.logging.yaml \
+            up -d --build
+
+      - name: Run consolidated full-stack checks
+        run: bash scripts/run-all-tests.sh --ci
+
+      - name: Show diagnostics on failure
+        if: failure()
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.monitoring.yaml \
+            -f compose.logging.yaml \
+            ps -a
+          docker compose \
+            -f compose.yaml \
+            -f compose.monitoring.yaml \
+            -f compose.logging.yaml \
+            logs --tail=40 --no-color
+
+      - name: Stop ephemeral stack
+        if: always()
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.monitoring.yaml \
+            -f compose.logging.yaml \
+            down
 
   secret-scanning:
     name: Gitleaks Secret Scanning
