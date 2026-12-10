@@ -1,146 +1,120 @@
-# Proposed final academic PDF report — STRUCTURE FOR APPROVAL
+# Final Technical Report — Approved English Structure
 
-> **Do not generate the PDF until the user approves this chapter structure.**
->
-> Proposed report language: **French** (matching the original CDC), preserving English names of DevSecOps tools, commands and metrics. Proposed working title:
->
-> **Conception et mise en œuvre d'une plateforme DevSecOps de sécurisation et de supervision d'un Webmail**
->
-> Subtitle: **Intégration CI/CD, analyse de sécurité, observabilité, gestion des incidents et comparaison au cahier des charges initial**
->
-> Evidence and project state: **10 décembre 2026**. Target: **approximately 35–45 pages of body text**, plus appendices/screenshots if needed. Scope: academic technical report with explicit partial/missing CDC items, not a security audit certification.
+**Title:** Design and Implementation of a DevSecOps Application Security and Observability Platform for Webmail
+
+**Subtitle:** CI/CD Security Testing, Runtime Monitoring, Incident Simulation, Centralized Logging, and Traceability to the Original Requirements Specification
+
+**Reporting date:** December 10, 2026 (evidence snapshot).  
+**Language:** English.  
+**Audience:** Technical supervisors, academic evaluators, cybersecurity/DevSecOps engineers.  
+**Format:** Formal A4 technical report, roughly 35–45 substantive pages plus appendices, subject to layout.  
+**Integrity rule:** Distinguish implemented and verified functionality from partial coverage, known findings, and planned enhancements. This is a student laboratory project, not a certified security assessment.
 
 ## Front matter
+- Title page, project scope and reporting date (do not invent institutional or supervisor details)
+- Executive summary
+- Abstract and keywords
+- Table of contents, list of diagrams/tables, acronyms
 
-- Page de garde: institution, student, supervision (only confirmed details; do not invent academic affiliations or supervisors), academic year, project title.
-- Remerciements (optional).
-- Résumé français / Abstract anglais / Mots-clés (DevSecOps, AppSec, Observability, Webmail, SIEM-style log analysis, CI/CD).
-- Table des matières; liste des figures/tables; glossaire des abréviations.
+## 1. Introduction and project background
+- Web application attack surface and service reliability
+- The DevSecOps and observability problem statement
+- Goals, scope, methodology and report organization
 
-## Chapter 1 — Introduction générale (2 pages)
+## 2. Analysis of the original requirements specification (CDC)
+- Source: the user's three-page “cahier des charges.docx” (not the separate distributed observability TP7 handout)
+- Three expected functional blocks
+- Twelve functional requirements
+- Ten expected demonstration scenarios
+- Eight required deliverables and acceptance evidence
 
-1. Contexte des applications Web, DevSecOps et exploitation.
-2. Problématique: silos entre contrôles de sécurité, disponibilité et performances.
-3. Objectifs du projet et périmètre de laboratoire.
-4. Démarche et organisation du rapport.
+## 3. Technology evaluation and design choices
+- Roundcube and GreenMail as isolated webmail under test
+- Docker Compose, isolated network, localhost-only exposure
+- GitHub Actions, Semgrep, Gitleaks, Trivy, OWASP ZAP
+- Prometheus, Blackbox Exporter, Grafana
+- Toxiproxy, Loki, Python host-side collector, systemd and Slack
+- Security and operational trade-offs
 
-## Chapter 2 — Analyse du cahier des charges initial (3 pages)
+## 4. System architecture and technical design
+- Topology and trust boundary diagrams
+- CI security checks versus runtime telemetry and incident flows
+- Services, ports, Docker volumes and environment configuration
+- Metrics and log data flows; missing tracing pipeline
+- Threat model and control limitations
 
-1. Présentation du CDC original (3 pages) et distinction avec le TP d'observabilité ShopFlow.
-2. Objectifs attendus et architecture en 3 blocs.
-3. Tableau des 12 besoins fonctionnels.
-4. Scénarios de validation 1 à 10 et huit livrables attendus.
-5. Hypothèses, contraintes, critères d'acceptation.
+## 5. Webmail implementation and hardening
+- Docker image and Compose configuration
+- SMTP/IMAP interactions, web UI and validation evidence
+- Apache/PHP hardening, headers and CSP
+- Authentication and test-account limitations
 
-## Chapter 3 — Étude des solutions et choix technologiques (4–5 pages)
+## 6. DevSecOps CI security pipeline
+- GitHub trigger events, jobs, workflow artifacts
+- Gitleaks secret scanning and Semgrep SAST
+- Trivy image vulnerability baseline and actual-image gap
+- ZAP passive unauthenticated DAST versus authenticated tests
+- Existing gates versus missing severity-based blocking policy
 
-1. Webmail Roundcube + GreenMail: justification.
-2. Docker Compose et isolation réseau.
-3. GitHub Actions, Semgrep, Gitleaks, Trivy, OWASP ZAP.
-4. Prometheus + Blackbox Exporter + Grafana.
-5. Toxiproxy, Loki, collecteur Python, systemd, Slack.
-6. Avantages/limites et décisions de conception.
+## 7. Observability, logging and incident alerting
+- Synthetic HTTP availability and response-time metrics
+- Grafana dashboard panels and queries
+- Outage/flapping simulations and recovery
+- Toxiproxy injection and latency alert
+- Loki log storage, collector, systemd lifecycle and limits
+- Grafana Slack alerts: FIRING/RESOLVED
+- Missing CPU/RAM, RUM and distributed traces
 
-## Chapter 4 — Conception et architecture technique (4–5 pages)
+## 8. Experiments, evidence and verification
+- Reproducible procedure and environment description
+- Validation of Docker, services, endpoints, probes and logs
+- Sixteen locally passed smoke checks (user-reported)
+- Verified fault injection and alert notifications
+- GitHub Actions results and limitations
+- Evidence screenshots, commands, expected/observed outcomes
 
-1. Schéma global: chaîne CI vs application/test vs télémétrie/alerting.
-2. Schéma détaillé des conteneurs, réseaux, ports et volumes.
-3. Flux de données: SMTP/IMAP, sondes HTTP, push logs, alertes.
-4. Modèle de confiance, limites localhost et gestion des secrets.
-5. Reproductibilité et limites des services créés dans Grafana UI.
+## 9. Security findings and risk management
+- Attack surface, local network boundary and data protection
+- Snapshot: upstream Roundcube Trivy baseline (4 critical / 340 high)
+- Semgrep issues in Loki collector
+- OWASP ZAP warning limitations and CSP trade-offs
+- Secret disclosure and historical log retention risks
+- Risk register and prioritized mitigations
 
-## Chapter 5 — Réalisation du laboratoire Webmail et durcissement (3–4 pages)
+## 10. Implementation-versus-CDC comparison
+- Requirement-by-requirement comparison (all 12)
+- Demonstration scenarios comparison (all 10)
+- Required deliverables comparison (all 8)
+- Added functionality beyond the source specification
+- Explicit technical justifications for differences
+- Compliance assessment without unsupported overall percentages
 
-1. Images Docker, fichiers Compose et déploiement.
-2. Connexion Roundcube/GreenMail en réseau isolé.
-3. En-têtes HTTP, PHP et CSP; contraintes de compatibilité.
-4. Validation du Webmail et risques non corrigés.
+## 11. Limitations, future work and roadmap
+- Dependency SCA/SBOM and severity-based CI gates
+- Authenticated ZAP, derived-image vulnerability remediation
+- k6/JMeter workload, host/container CPU/RAM exporters
+- RUM and tracing with OpenTelemetry and Jaeger/Tempo
+- Declarative Grafana rules/contact points, collector robustness
+- Production security requirements beyond this lab
 
-## Chapter 6 — Mise en place de la chaîne DevSecOps (4–5 pages)
+## Conclusion
+- Delivered technical outcomes and learning objectives
+- Evidence-backed results, remaining risks and next steps
 
-1. Flux GitHub commit/PR.
-2. SAST Semgrep et secret scanning Gitleaks.
-3. Scan Trivy image conteneur et base de vulnérabilités.
-4. ZAP baseline passive; différence avec scan authentifié.
-5. Rapports/artefacts CI et interprétation des résultats.
-6. Politique de blocage: ce qui existe et ce qui reste à faire.
+## Appendices
+A. GitHub Actions artifacts and anonymized screenshots  
+B. Prometheus/Grafana dashboard queries and event screenshots  
+C. Loki Explore logs and systemd service evidence  
+D. Key configuration and script excerpts  
+E. Complete requirements traceability and risk matrix  
+F. References, versions, glossary and reproducibility checklist
 
-## Chapter 7 — Observabilité, centralisation des journaux et alerting (5–6 pages)
+## Editorial rules
+- Clear diagrams, numbered headings, captioned figures, concise technical prose and citations to actual files and evidence.
+- Mark *implemented*, *partial*, *not implemented* and *additional* requirements.
+- No fabricated screenshots, vulnerability resolutions, scanned results, CPU/RAM numbers or incident response times.
+- Never expose passwords, webhook tokens, private mail, or log lines that reveal credentials.
+- The local 16/16 test report does not establish overall software security.
+- All technical claims must be traceable to the CDC, GitHub versioned files, CI results or user-supplied observations.
 
-1. Blackbox → Prometheus: disponibilité et latence.
-2. Dashboard Grafana: état, temps de réponse, historique.
-3. Simulation d'incidents: arrêt, flapping, Toxiproxy 2000 ms.
-4. Loki: ingestion, requêtes, rétention, stockage.
-5. Collecteur Python Docker CLI et service systemd persistant.
-6. Règles Grafana et notifications Slack FIRING/RESOLVED.
-7. Limites: pas de CPU/RAM, traces distribuées ou vraie mesure RUM.
-
-## Chapter 8 — Scénarios de test et résultats expérimentaux (4–5 pages)
-
-1. Méthodologie et environnement matériel/logiciel.
-2. Tests de disponibilité et de rétablissement.
-3. Tests de latence contrôlée.
-4. Démonstration métriques ↔ logs ↔ notifications.
-5. Résultat des **16 tests locaux réussis** (tel que signalé par l'utilisateur).
-6. Statut du CI et lecture des rapports scanners, avec captures datées.
-7. Limites des tests non encore réalisés (charge, scan authentifié, traçage).
-
-## Chapter 9 — Analyse de sécurité et gestion des risques (3–4 pages)
-
-1. Surface d'attaque du lab.
-2. Résultat Trivy historique (4 Critical, 340 High) et nuance base vs image dérivée.
-3. Problèmes Semgrep autour du HTTP local / urllib.
-4. Warnings ZAP et compromis CSP.
-5. Risque de divulgation via logs, politiques de secrets et données synthétiques.
-6. Registre de risques, traitements et recommandations sans dissimulation des écarts.
-
-## Chapter 10 — Écarts avec le cahier des charges et valeur ajoutée (4–5 pages)
-
-1. **Tableau complet**: 12 besoins fonctionnels et statut final (fait/partiel/non fait).
-2. **Tableau de validation**: 10 scénarios attendus vs exécutés.
-3. **Tableau des livrables**: 8 attendus vs disponibles.
-4. Fonctionnalités ajoutées: chaos tests, Toxiproxy, log shipper, Slack, scripts et 16 checks.
-5. Justification des écarts techniques, contraintes, risques et priorités.
-6. Synthèse de conformité sans pourcentage arbitraire.
-
-## Chapter 11 — Limites, améliorations et perspectives (2–3 pages)
-
-- SCA/SBOM et image dérivée rescannée.
-- Gravité CVE → politique de release gates.
-- Authenticated ZAP et tests d'accès.
-- Charge k6/JMeter, CPU/RAM exporter, RUM et traces OpenTelemetry.
-- Provisioning sécurisé Grafana alerts/Slack.
-- Robustesse du collector, suppression des secrets, version pinning et monitoring hôte.
-- Évolution vers pipeline CD de test plus autonome.
-
-## Conclusion générale (1 page)
-
-- Synthèse des objectifs réellement atteints.
-- Retours techniques et limites.
-- Perspectives orientées DevSecOps, AppSec et Observability.
-
-## Annexes — evidence and reproducibility
-
-A. Captures anonymisées: Grafana dashboard, Prometheus queries, Loki logs, Slack notifications.
-B. CI GitHub Actions: captures d'exécution, statuts, Semgrep/Trivy/ZAP/Gitleaks (no private credentials).
-C. Console systemd, Loki ready, Docker ps, docker compose config, 16/16 local suite.
-D. Diagrammes d'architecture et flux.
-E. Extraits de configuration utiles et scripts de scénarios (short, referenced, not full redundant source dumps).
-F. Matrice intégrale CDC avec traçabilité aux preuves.
-G. Glossaire, sources, versions et lien GitHub.
-
-## Proposed presentation and quality rules
-
-- Formal A4 academic layout; navy/blue neutral accents; readable 10.5–11 pt body, numbered headings and captions.
-- Figures/screenshots with source, context and dates; no fake screenshots or unsupported test numbers.
-- Table columns always wrap properly; include reference to actual repo file or measured observation.
-- Distinguish **CDC requirement**, **implementation**, **proof**, **limitation**, **planned work**.
-- Remove usernames, webhook tokens, passwords, mail contents and other sensitive details from screenshots.
-- Never present the 16/16 smoke tests as a substitute for full security testing.
-- Do not generate PDF before structure approval.
-
-## Items to confirm before generating
-
-- Report language: default **French**; English or bilingual if requested.
-- Official institutional cover details, supervisor names and logo: only include user-confirmed metadata.
-- Preferred length and whether annexes should contain full anonymized screenshots.
+**Approval:** The user approved this report structure and requested the completed document in English.
