@@ -1,0 +1,8 @@
+[
+  {
+    "name": "roundcube_latency_lab",
+    "listen": "0.0.0.0:8666",
+    "upstream": "roundcube:80",
+    "enabled": true
+  }
+]
