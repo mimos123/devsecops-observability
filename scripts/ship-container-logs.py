@@ -21,7 +21,7 @@ LOKI_HOST = "127.0.0.1"
 LOKI_PORT = 3100
 LOKI_PATH = "/loki/api/v1/push"
 CONTAINERS = ("lab-roundcube", "lab-greenmail")
-GREENMAIL_USERS = re.compile(r"-Dgreenmail\\.users=\\S+")
+GREENMAIL_USERS = re.compile(r"-Dgreenmail\.users=\S+")
 
 
 def redact_log_line(line: str) -> str:
