@@ -148,7 +148,7 @@ printf 'Mode: %s (running services are never stopped by this script)\n\n' "$([[ 
 check "All three Compose configurations" "${COMPOSE[@]}" config --quiet
 check "Full-stack Compose security policy" python3 tests/check_compose_security.py
 check "Collector Python syntax" python3 -m py_compile scripts/ship-container-logs.py
-check "Redaction pattern is present" grep -Fq -- '-Dgreenmail\\.users=\\S+' scripts/ship-container-logs.py
+check "Redaction pattern is present" grep -Fq -- 'greenmail.users=[REDACTED]' scripts/ship-container-logs.py
 check "systemd installation template" test -f monitoring/systemd/devsecops-log-collector.service
 
 check "Roundcube HTTP reachable" ready http://127.0.0.1:8088/
