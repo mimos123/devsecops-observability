@@ -15,6 +15,8 @@ jobs:
   configuration:
     name: Validate Docker Compose
     runs-on: ubuntu-24.04
+    env:
+      GRAFANA_ADMIN_PASSWORD: "ci-only-validation-password"
 
     steps:
       - name: Checkout repository
@@ -23,13 +25,16 @@ jobs:
           persist-credentials: false
 
       - name: Validate configuration
-        run: docker compose config --quiet
+        run: |
+          docker compose -f compose.yaml -f compose.monitoring.yaml -f compose.logging.yaml config --quiet
 
       - name: Check container security policy
         run: python3 tests/check_compose_security.py
 
-      - name: Test Loki collector transport and redaction
-        run: python3 -m unittest discover -s tests -p 'test_log_collector.py' -v
+      - name: Test Python collectors
+        run: |
+          python3 -m py_compile scripts/ship-container-logs.py scripts/ship-container-stats.py
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 
   secret-scanning:
