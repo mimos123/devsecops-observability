@@ -128,6 +128,14 @@ Docker container CPU usage, RAM used, and memory utilization are added to the bo
 
 Follow [Container CPU/RAM setup](docs/CONTAINER-RESOURCES.md) for installation and verification. CPU 100% represents one logical core; the memory percentage is relative to Docker's reported limit, not necessarily your Windows machine.
 
+## GitHub Actions SAST and DAST status in Grafana
+
+The dashboard also has two stat panels for the latest **main-branch** jobs: **Semgrep SAST** and **ZAP Passive Baseline**. An authenticated WSL user-service collector polls the GitHub API with the local `gh` CLI, writes a Prometheus textfile, and reuses the internal Node Exporter. **No GitHub token is committed or exposed to Grafana.**
+
+Results are mapped to PASSED, FAILED, RUNNING, QUEUED and OTHER. ZAP's existing passive scan ignores warning-level findings, so PASSED is a **workflow job conclusion**, not proof of zero vulnerabilities. The panels hide stale polls after 180 seconds.
+
+Read [CI status monitoring and setup](docs/CI-STATUS-GRAFANA.md) for installation, authentication, Prometheus queries and troubleshooting.
+
 ## Safe incident demonstrations
 
 **Warning:** These intentionally disrupt availability or performance of the **local test application**. Do not run against production.
