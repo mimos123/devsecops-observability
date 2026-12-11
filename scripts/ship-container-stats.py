@@ -22,6 +22,7 @@ OUTPUT = Path(__file__).resolve().parents[1] / "monitoring/docker-stats/data/con
 UNIT_BYTES = {
     "B": 1,
     "kB": 1000,
+    "KB": 1000,
     "MB": 1000**2,
     "GB": 1000**3,
     "TB": 1000**4,
@@ -32,7 +33,7 @@ UNIT_BYTES = {
     "TiB": 1024**4,
     "PiB": 1024**5,
 }
-SIZE_RE = re.compile(r"^\s*([0-9]+(?:\.[0-9]+)?)\s*([kMGTPE]?i?B)\s*$")
+SIZE_RE = re.compile(r"^\s*([0-9]+(?:\.[0-9]+)?)\s*([kKMGTPE]?i?B)\s*$")
 
 
 def parse_bytes(text: str) -> float:
