@@ -33,7 +33,7 @@ jobs:
 
       - name: Test Python collectors
         run: |
-          python3 -m py_compile scripts/ship-container-logs.py scripts/ship-container-stats.py
+          python3 -m py_compile scripts/ship-container-logs.py scripts/ship-container-stats.py scripts/ship-ci-status.py
           python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 
