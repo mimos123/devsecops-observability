@@ -1,0 +1,12 @@
+[Unit]
+Description=DevSecOps GitHub Actions SAST and DAST Status Collector
+
+[Service]
+Type=simple
+WorkingDirectory=%h/devsecops-observability
+ExecStart=/usr/bin/python3 -u %h/devsecops-observability/scripts/ship-ci-status.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

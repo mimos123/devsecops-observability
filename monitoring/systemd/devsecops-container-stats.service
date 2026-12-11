@@ -1,0 +1,12 @@
+[Unit]
+Description=DevSecOps Container CPU and RAM Metrics Collector
+
+[Service]
+Type=simple
+WorkingDirectory=%h/devsecops-observability
+ExecStart=/usr/bin/python3 -u %h/devsecops-observability/scripts/ship-container-stats.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

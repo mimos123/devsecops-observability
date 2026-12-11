@@ -45,3 +45,7 @@ scrape_configs:
 
       - target_label: __address__
         replacement: blackbox:9115
+
+  - job_name: docker-container-resources
+    static_configs:
+      - targets: ["docker-stats-exporter:9100"]

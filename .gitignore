@@ -11,3 +11,7 @@ secrets/
 security/reports/*.json
 security/reports/*.sarif
 security/reports/*.html
+
+# Host-generated Docker stats textfiles (never commit runtime metrics)
+monitoring/docker-stats/data/*.prom
+monitoring/docker-stats/data/*.tmp

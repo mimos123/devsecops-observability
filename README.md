@@ -2,7 +2,7 @@
 
 **A security-aware webmail lab combining CI security checks, synthetic availability/performance monitoring, incident simulation, centralized logs, and Slack notifications.**
 
-> **Status (10 December 2026):** Local lab operational. Monitoring, incident simulations, Slack alert notifications, and Loki log collection have been demonstrated. Security assessment is **not** complete: baseline image vulnerabilities and SAST findings remain; authenticated DAST, SCA policy gates, infrastructure CPU/RAM monitoring, distributed tracing and load testing are out of scope of the implemented version. **Do not expose this demo to the public internet.**
+> **Status (11 December 2026):** Local lab monitoring, incident simulations, Slack notifications, and Loki log collection have been demonstrated. Container CPU/RAM telemetry is implemented as an optional extension and requires enabling the WSL statistics collector; it is not yet validated on the user's running host. Security assessment remains **incomplete**: image vulnerabilities, authenticated DAST, SCA release gates, host-wide CPU/RAM, distributed tracing and load testing are not resolved by this extension. **Do not expose this demo to the public internet.**
 
 ## Why this project?
 
@@ -44,6 +44,7 @@ All application data stays in a **local Docker lab**. The collector runs on the 
 | CI/CD security | GitHub Actions: Semgrep SAST, Gitleaks, Trivy image baseline, passive ZAP DAST | CI exists; not all security gates pass |
 | Web hardening | Custom Apache headers, PHP settings and CSP | CSP retains unsafe-inline/unsafe-eval compatibility compromises |
 | Synthetic monitoring | Blackbox Exporter and Prometheus | Direct availability and proxied latency |
+| Container CPU/RAM | WSL Docker CLI stats → Node Exporter textfile → Prometheus | Optional, requires user-service setup; not Windows host metrics |
 | Visualization | Grafana, provisioned Prometheus/Loki data sources and an availability dashboard | Dashboard in source control |
 | Incidents | Outage, repeated flapping and 2-second synthetic proxy latency | Reversible simulation scripts |
 | Alerting | Grafana rule for unavailability and a rule for high latency; Slack firing/resolved tests | Rules/contact point created in the lab UI; not fully provisioned as code |
@@ -121,6 +122,20 @@ The unit expects the clone to be at ~/devsecops-observability; edit WorkingDirec
 
 Some historic pre-redaction startup logs were already sent to the local Loki store; log redaction is best-effort and not a comprehensive data-loss-prevention solution. Avoid real mail, passwords and personal data in this lab.
 
+## CPU and memory monitoring (optional extension)
+
+Docker container CPU usage, RAM used, and memory utilization are added to the bottom row of the provisioned Grafana dashboard. A host-side Python collector writes Prometheus textfiles; a read-only, non-root Node Exporter exposes them through the internal Docker network. **No Docker socket is mounted into a container.** The new collector is not automatically installed on the host simply by pulling the repository.
+
+Follow [Container CPU/RAM setup](docs/CONTAINER-RESOURCES.md) for installation and verification. CPU 100% represents one logical core; the memory percentage is relative to Docker's reported limit, not necessarily your Windows machine.
+
+## GitHub Actions SAST and DAST status in Grafana
+
+The dashboard also has two stat panels for the latest **main-branch** jobs: **Semgrep SAST** and **ZAP Passive Baseline**. An authenticated WSL user-service collector polls the GitHub API with the local `gh` CLI, writes a Prometheus textfile, and reuses the internal Node Exporter. **No GitHub token is committed or exposed to Grafana.**
+
+Results are mapped to PASSED, FAILED, RUNNING, QUEUED and OTHER. ZAP's existing passive scan ignores warning-level findings, so PASSED is a **workflow job conclusion**, not proof of zero vulnerabilities. The panels hide stale polls after 180 seconds.
+
+Read [CI status monitoring and setup](docs/CI-STATUS-GRAFANA.md) for installation, authentication, Prometheus queries and troubleshooting.
+
 ## Safe incident demonstrations
 
 **Warning:** These intentionally disrupt availability or performance of the **local test application**. Do not run against production.
@@ -168,7 +183,7 @@ docs/                                Architecture, operations, testing, CDC mapp
 
 ## Scope and limitations
 
-This is a **local educational proof of concept**, not an enterprise-grade mail gateway, not production monitoring, and not a claim of completed vulnerability remediation. Missing elements from the CDC and suggested next steps are detailed in the [comparison matrix](docs/CDC-COMPARISON.md). In particular, tracing, real-user monitoring, infrastructure resource exporters, load-generation results and risk-based release gates must not be inferred from the current dashboards.
+This is a **local educational proof of concept**, not an enterprise-grade mail gateway, not production monitoring, and not a claim of completed vulnerability remediation. Missing elements from the CDC and suggested next steps are detailed in the [comparison matrix](docs/CDC-COMPARISON.md). In particular, tracing, real-user monitoring, full host-wide resource telemetry, load-generation results and risk-based release gates must not be inferred from the existing dashboards. Container CPU/RAM collection requires the separately configured WSL statistics service.
 
 ## Documentation and demonstration
 
