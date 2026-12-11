@@ -21,6 +21,26 @@ services:
       - lab-net
     restart: unless-stopped
 
+  docker-stats-exporter:
+    image: prom/node-exporter:v1.10.2
+    container_name: lab-docker-stats-exporter
+    user: "65534:65534"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - --collector.disable-defaults
+      - --collector.textfile
+      - --collector.textfile.directory=/metrics
+      - --web.listen-address=:9100
+    volumes:
+      - ./monitoring/docker-stats/data:/metrics:ro
+    networks:
+      - lab-net
+    restart: unless-stopped
+
   prometheus:
     image: prom/prometheus:v3.16.0
     container_name: lab-prometheus
