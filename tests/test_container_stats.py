@@ -16,6 +16,7 @@ spec.loader.exec_module(stats)
 class ContainerStatsTests(unittest.TestCase):
     def test_byte_units(self):
         self.assertEqual(stats.parse_bytes("64MiB"), 64 * 1024**2)
+        self.assertEqual(stats.parse_bytes("512KiB"), 512 * 1024)
         self.assertEqual(stats.parse_bytes("1.5GiB"), 1.5 * 1024**3)
         self.assertEqual(stats.parse_bytes("3MB"), 3000000)
         self.assertEqual(stats.parse_bytes("0B"), 0)
